@@ -78,9 +78,11 @@ builder:
 
 accessories:
   postgres:
-    # pgvector/pgvector:pg16 ships pgvector pre-installed; mnemodyne's enable_extensions
-    # migration creates the extension on first boot.
-    image: pgvector/pgvector:pg16
+    # The image ships pgvector pre-installed; mnemodyne's enable_extensions migration
+    # creates the extension on first boot. Pinned: the floating pg16 tag is Debian 13
+    # now, and the live data directories were made on Debian 12 (glibc 2.36). Changing
+    # glibc under them can corrupt text indexes. Stay on bookworm, or dump and restore.
+    image: pgvector/pgvector:0.8.7-pg16-bookworm@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
     host: 95.217.118.47
     env:
       clear:
