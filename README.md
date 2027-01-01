@@ -225,7 +225,8 @@ kamal deploy       # subsequent deploys
 curl https://<your-host>/up   # → 200, no auth
 ```
 
-The Postgres accessory uses `pgvector/pgvector:pg16`; the `enable_extensions`
+The Postgres accessory uses a pinned `pgvector/pgvector` image (Postgres 16,
+Debian 12; see the note in `config/deploy.yml`); the `enable_extensions`
 migration creates the `vector` extension on first boot.
 
 ### Backups

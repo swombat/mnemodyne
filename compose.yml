@@ -57,6 +57,12 @@ services:
       - "${MNEMODYNE_PORT:-3000}:80"
 
   db:
+    # pg16 floats: it used to be Debian 12 (glibc 2.36) and is now Debian 13 (2.41).
+    # Changing glibc under an existing pgdata volume, in either direction, can corrupt
+    # text indexes. Before you pull a newer image onto existing data, see which one made it:
+    #   docker exec mnemodyne-db psql -U mnemos -d mnemos_production -c \
+    #     "SELECT datname, datcollversion, pg_database_collation_actual_version(oid) FROM pg_database"
+    # To stay put, pin that Debian (pg16-bookworm is 12, pg16-trixie is 13). To cross, dump and restore.
     image: pgvector/pgvector:pg16
     container_name: mnemodyne-db
     restart: unless-stopped
